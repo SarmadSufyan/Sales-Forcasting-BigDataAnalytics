@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sales Forecasting Dashboard | Big Data Analysis Project</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-content">
+            <div class="logo">
+                <span class="logo-icon">📊</span>
+                <div class="logo-text">
+                    <h1>Sales Forecasting System</h1>
+                    <span class="subtitle">Big Data Analysis Project</span>
+                </div>
+            </div>
+            <div class="header-stats">
+                <div class="stat-badge">
+                    <span class="stat-number">421K+</span>
+                    <span class="stat-label">Records</span>
+                </div>
+                <div class="stat-badge">
+                    <span class="stat-number">99.8%</span>
+                    <span class="stat-label">Accuracy</span>
+                </div>
+                <div class="stat-badge">
+                    <span class="stat-number">45</span>
+                    <span class="stat-label">Stores</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Navigation Tabs -->
+    <nav class="nav-tabs">
+        <button class="tab-btn active" data-tab="overview">
+            <span class="tab-icon">🏠</span> Overview
+        </button>
+        <button class="tab-btn" data-tab="data">
+            <span class="tab-icon">📁</span> Data Acquisition
+        </button>
+        <button class="tab-btn" data-tab="preprocessing">
+            <span class="tab-icon">🔧</span> Preprocessing
+        </button>
+        <button class="tab-btn" data-tab="eda">
+            <span class="tab-icon">📈</span> EDA
+        </button>
+        <button class="tab-btn" data-tab="modeling">
+            <span class="tab-icon">🤖</span> Modeling
+        </button>
+        <button class="tab-btn" data-tab="conclusions">
+            <span class="tab-icon">💡</span> Conclusions
+        </button>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        
+        <!-- Overview Tab -->
+        <section id="overview" class="tab-content active">
+            <div class="section-header">
+                <h2>Project Overview</h2>
+                <p>A comprehensive sales forecasting solution using the Walmart Sales Dataset</p>
+            </div>
+
+            <div class="overview-grid">
+                <div class="overview-card highlight">
+                    <div class="card-icon">🎯</div>
+                    <h3>Problem Statement</h3>
+                    <p>Develop accurate weekly sales predictions at the store-department level to optimize inventory, staffing, and promotional strategies.</p>
+                </div>
+                <div class="overview-card">
+                    <div class="card-icon">📊</div>
+                    <h3>Dataset</h3>
+                    <p>Walmart Sales Forecast Dataset from Kaggle covering Feb 2010 - Oct 2012 with 421,570 sales records.</p>
+                </div>
+                <div class="overview-card">
+                    <div class="card-icon">🔬</div>
+                    <h3>Methodology</h3>
+                    <p>Complete BDA lifecycle: Data Acquisition → Preprocessing → EDA → Modeling → Business Insights.</p>
+                </div>
+                <div class="overview-card">
+                    <div class="card-icon">🏆</div>
+                    <h3>Results</h3>
+                    <p>Achieved 99.8% R² score with $893 RMSE using Linear Regression model with 42 engineered features.</p>
+                </div>
+            </div>
+
+            <div class="project-phases">
+                <h3>Project Lifecycle Phases</h3>
+                <div class="phases-container">
+                    <div class="phase-item completed">
+                        <div class="phase-number">1</div>
+                        <div class="phase-content">
+                            <h4>Data Acquisition</h4>
+                            <p>Walmart Dataset (421K records)</p>
+                        </div>
+                    </div>
+                    <div class="phase-connector"></div>
+                    <div class="phase-item completed">
+                        <div class="phase-number">2</div>
+                        <div class="phase-content">
+                            <h4>Preprocessing</h4>
+                            <p>42 Features Engineered</p>
+                        </div>
+                    </div>
+                    <div class="phase-connector"></div>
+                    <div class="phase-item completed">
+                        <div class="phase-number">3</div>
+                        <div class="phase-content">
+                            <h4>EDA</h4>
+                            <p>10+ Visualizations</p>
+                        </div>
+                    </div>
+                    <div class="phase-connector"></div>
+                    <div class="phase-item completed">
+                        <div class="phase-number">4</div>
+                        <div class="phase-content">
+                            <h4>Modeling</h4>
+                            <p>2 ML Models Trained</p>
+                        </div>
+                    </div>
+                    <div class="phase-connector"></div>
+                    <div class="phase-item completed">
+                        <div class="phase-number">5</div>
+                        <div class="phase-content">
+                            <h4>Conclusions</h4>
+                            <p>Business Insights Derived</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Data Acquisition Tab -->
+        <section id="data" class="tab-content">
+            <div class="section-header">
+                <h2>Phase 1: Data Acquisition</h2>
+                <p>Walmart Sales Forecast Dataset from Kaggle</p>
+            </div>
+
+            <div class="data-overview">
+                <div class="data-card">
+                    <h3>📋 train.csv</h3>
+                    <div class="data-stats">
+                        <div class="data-stat">
+                            <span class="stat-value">421,570</span>
+                            <span class="stat-desc">Records</span>
+                        </div>
+                        <div class="data-stat">
+                            <span class="stat-value">5</span>
+                            <span class="stat-desc">Columns</span>
+                        </div>
+                    </div>
+                    <div class="columns-list">
+                        <span class="column-tag">Store</span>
+                        <span class="column-tag">Dept</span>
+                        <span class="column-tag">Date</span>
+                        <span class="column-tag">Weekly_Sales</span>
+                        <span class="column-tag">IsHoliday</span>
+                    </div>
+                </div>
+
+                <div class="data-card">
+                    <h3>📊 features.csv</h3>
+                    <div class="data-stats">
+                        <div class="data-stat">
+                            <span class="stat-value">8,190</span>
+                            <span class="stat-desc">Records</span>
+                        </div>
+                        <div class="data-stat">
+                            <span class="stat-value">12</span>
+                            <span class="stat-desc">Columns</span>
+                        </div>
+                    </div>
+                    <div class="columns-list">
+                        <span class="column-tag">Temperature</span>
+                        <span class="column-tag">Fuel_Price</span>
+                        <span class="column-tag">MarkDown1-5</span>
+                        <span class="column-tag">CPI</span>
+                        <span class="column-tag">Unemployment</span>
+                    </div>
+                </div>
+
+                <div class="data-card">
+                    <h3>🏪 stores.csv</h3>
+                    <div class="data-stats">
+                        <div class="data-stat">
+                            <span class="stat-value">45</span>
+                            <span class="stat-desc">Stores</span>
+                        </div>
+                        <div class="data-stat">
+                            <span class="stat-value">3</span>
+                            <span class="stat-desc">Columns</span>
+                        </div>
+                    </div>
+                    <div class="columns-list">
+                        <span class="column-tag">Store ID</span>
+                        <span class="column-tag">Type (A/B/C)</span>
+                        <span class="column-tag">Size (sq ft)</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="quality-report">
+                <h3>Data Quality Assessment</h3>
+                <div class="quality-metrics">
+                    <div class="quality-item">
+                        <span class="quality-label">Date Range</span>
+                        <span class="quality-value">Feb 2010 - Oct 2012</span>
+                    </div>
+                    <div class="quality-item">
+                        <span class="quality-label">Total Stores</span>
+                        <span class="quality-value">45</span>
+                    </div>
+                    <div class="quality-item">
+                        <span class="quality-label">Total Departments</span>
+                        <span class="quality-value">81</span>
+                    </div>
+                    <div class="quality-item warning">
+                        <span class="quality-label">Missing in MarkDown Columns</span>
+                        <span class="quality-value">~65-74%</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Preprocessing Tab -->
+        <section id="preprocessing" class="tab-content">
+            <div class="section-header">
+                <h2>Phase 2: Data Preprocessing</h2>
+                <p>Data cleaning, transformation, and feature engineering</p>
+            </div>
+
+            <div class="preprocessing-steps">
+                <div class="prep-step">
+                    <div class="step-icon">🧹</div>
+                    <h3>Data Cleaning</h3>
+                    <ul>
+                        <li>Filled MarkDown missing values with 0</li>
+                        <li>Replaced infinite values with median</li>
+                        <li>Applied percentile-based outlier clipping</li>
+                        <li>Handled 1.47M missing/infinite values</li>
+                    </ul>
+                </div>
+
+                <div class="prep-step">
+                    <div class="step-icon">⏰</div>
+                    <h3>Time Features (9)</h3>
+                    <ul>
+                        <li>Year, Month, Week, Quarter</li>
+                        <li>DayOfWeek</li>
+                        <li>IsMonth_Start/End</li>
+                        <li>IsQuarter_Start/End</li>
+                    </ul>
+                </div>
+
+                <div class="prep-step">
+                    <div class="step-icon">📊</div>
+                    <h3>Lag Features (4)</h3>
+                    <ul>
+                        <li>Sales_Lag_1 (1 week)</li>
+                        <li>Sales_Lag_2 (2 weeks)</li>
+                        <li>Sales_Lag_3 (3 weeks)</li>
+                        <li>Sales_Lag_4 (4 weeks)</li>
+                    </ul>
+                </div>
+
+                <div class="prep-step">
+                    <div class="step-icon">📈</div>
+                    <h3>Rolling Statistics (10)</h3>
+                    <ul>
+                        <li>Rolling Mean: 3, 4, 8, 12, 16 weeks</li>
+                        <li>Rolling Std: 3, 4, 8, 12, 16 weeks</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="feature-summary">
+                <h3>Final Feature Count</h3>
+                <div class="feature-count">
+                    <span class="big-number">42</span>
+                    <span class="feature-desc">Predictive Features Engineered</span>
+                </div>
+                <div class="data-reduction">
+                    <div class="reduction-item">
+                        <span>Initial Records:</span>
+                        <strong>421,570</strong>
+                    </div>
+                    <div class="reduction-item">
+                        <span>Final Clean Dataset:</span>
+                        <strong>261,938</strong>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- EDA Tab -->
+        <section id="eda" class="tab-content">
+            <div class="section-header">
+                <h2>Phase 3: Exploratory Data Analysis</h2>
+                <p>Visualizing trends, correlations, and patterns within the data</p>
+            </div>
+
+            <div class="eda-gallery">
+                <div class="eda-item" onclick="openModal('../plots/eda/sales_distribution_analysis.png', 'Sales Distribution Analysis')">
+                    <img src="../plots/eda/sales_distribution_analysis.png" alt="Sales Distribution">
+                    <div class="eda-caption">
+                        <h4>Sales Distribution</h4>
+                        <p>Distribution, Store Types, Monthly Trends, Holiday Impact</p>
+                    </div>
+                </div>
+
+                <div class="eda-item" onclick="openModal('../plots/eda/time_trend_analysis.png', 'Time Trend Analysis')">
+                    <img src="../plots/eda/time_trend_analysis.png" alt="Time Trends">
+                    <div class="eda-caption">
+                        <h4>Time Trends</h4>
+                        <p>Weekly and Quarterly Sales Patterns</p>
+                    </div>
+                </div>
+
+                <div class="eda-item" onclick="openModal('../plots/eda/store_performance_analysis.png', 'Store Performance')">
+                    <img src="../plots/eda/store_performance_analysis.png" alt="Store Performance">
+                    <div class="eda-caption">
+                        <h4>Store Performance</h4>
+                        <p>Top Stores and Size vs Sales Analysis</p>
+                    </div>
+                </div>
+
+                <div class="eda-item" onclick="openModal('../plots/eda/correlation_heatmap.png', 'Correlation Heatmap')">
+                    <img src="../plots/eda/correlation_heatmap.png" alt="Correlations">
+                    <div class="eda-caption">
+                        <h4>Feature Correlations</h4>
+                        <p>Correlation Matrix of Key Features</p>
+                    </div>
+                </div>
+
+                <div class="eda-item" onclick="openModal('../plots/eda/department_analysis.png', 'Department Analysis')">
+                    <img src="../plots/eda/department_analysis.png" alt="Departments">
+                    <div class="eda-caption">
+                        <h4>Department Analysis</h4>
+                        <p>Top Departments and Sales Variance</p>
+                    </div>
+                </div>
+
+                <div class="eda-item" onclick="openModal('../plots/eda/external_factors_analysis.png', 'External Factors')">
+                    <img src="../plots/eda/external_factors_analysis.png" alt="External Factors">
+                    <div class="eda-caption">
+                        <h4>External Factors</h4>
+                        <p>Temperature, Fuel, CPI, Unemployment Impact</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="key-findings">
+                <h3>Key EDA Findings</h3>
+                <div class="findings-grid">
+                    <div class="finding-item">
+                        <span class="finding-icon">📊</span>
+                        <p>Weekly sales show right-skewed distribution with mean $15,981</p>
+                    </div>
+                    <div class="finding-item">
+                        <span class="finding-icon">🏪</span>
+                        <p>Type A stores generate significantly higher average sales</p>
+                    </div>
+                    <div class="finding-item">
+                        <span class="finding-icon">🎄</span>
+                        <p>Holiday weeks show ~7% higher sales than non-holiday</p>
+                    </div>
+                    <div class="finding-item">
+                        <span class="finding-icon">📅</span>
+                        <p>Q4 consistently shows highest sales (holiday shopping)</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Modeling Tab -->
+        <section id="modeling" class="tab-content">
+            <div class="section-header">
+                <h2>Phase 4: Modeling & Analysis</h2>
+                <p>Machine learning models for sales prediction</p>
+            </div>
+
+            <div class="models-container">
+                <div class="model-card">
+                    <h3>📐 Linear Regression</h3>
+                    <div class="model-badge winner">🏆 Best Model</div>
+                    <div class="model-metrics">
+                        <div class="metric">
+                            <span class="metric-label">Test RMSE</span>
+                            <span class="metric-value">$893.39</span>
+                        </div>
+                        <div class="metric">
+                            <span class="metric-label">Test R²</span>
+                            <span class="metric-value">0.9981</span>
+                        </div>
+                        <div class="metric">
+                            <span class="metric-label">Test MAE</span>
+                            <span class="metric-value">$426.42</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="model-card">
+                    <h3>🌲 XGBoost</h3>
+                    <div class="model-metrics">
+                        <div class="metric">
+                            <span class="metric-label">Test RMSE</span>
+                            <span class="metric-value">$977.97</span>
+                        </div>
+                        <div class="metric">
+                            <span class="metric-label">Test R²</span>
+                            <span class="metric-value">0.9977</span>
+                        </div>
+                        <div class="metric">
+                            <span class="metric-label">Test MAE</span>
+                            <span class="metric-value">$521.28</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="model-visualizations">
+                <div class="viz-item" onclick="openModal('../plots/model_comparison.png', 'Model Comparison')">
+                    <img src="../plots/model_comparison.png" alt="Model Comparison">
+                    <h4>Model Comparison</h4>
+                </div>
+                <div class="viz-item" onclick="openModal('../plots/linear_regression_predictions.png', 'Linear Regression Predictions')">
+                    <img src="../plots/linear_regression_predictions.png" alt="Linear Regression">
+                    <h4>Linear Regression Predictions</h4>
+                </div>
+                <div class="viz-item" onclick="openModal('../plots/xgboost_predictions.png', 'XGBoost Predictions')">
+                    <img src="../plots/xgboost_predictions.png" alt="XGBoost">
+                    <h4>XGBoost Predictions</h4>
+                </div>
+            </div>
+
+            <div class="feature-importance-section">
+                <h3>Feature Importance (XGBoost)</h3>
+                <div class="importance-container">
+                    <div class="importance-chart" onclick="openModal('../plots/feature_importance.png', 'Feature Importance')">
+                        <img src="../plots/feature_importance.png" alt="Feature Importance">
+                    </div>
+                    <div class="top-features">
+                        <h4>Top 10 Features</h4>
+                        <ol>
+                            <li><span class="feature-name">Sales_Lag_4</span> <span class="feature-score">86.55%</span></li>
+                            <li><span class="feature-name">Sales_MA_26</span> <span class="feature-score">5.77%</span></li>
+                            <li><span class="feature-name">Sales_Rolling_Std_8</span> <span class="feature-score">2.89%</span></li>
+                            <li><span class="feature-name">Sales_Lag_3</span> <span class="feature-score">0.68%</span></li>
+                            <li><span class="feature-name">Sales_Rolling_Std_16</span> <span class="feature-score">0.52%</span></li>
+                            <li><span class="feature-name">Sales_Lag_1</span> <span class="feature-score">0.47%</span></li>
+                            <li><span class="feature-name">MarkDown1</span> <span class="feature-score">0.38%</span></li>
+                            <li><span class="feature-name">Sales_MA_52</span> <span class="feature-score">0.36%</span></li>
+                            <li><span class="feature-name">Sales_YoY</span> <span class="feature-score">0.32%</span></li>
+                            <li><span class="feature-name">IsQuarter_End</span> <span class="feature-score">0.32%</span></li>
+                        </ol>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Conclusions Tab -->
+        <section id="conclusions" class="tab-content">
+            <div class="section-header">
+                <h2>Phase 5: Conclusions & Business Value</h2>
+                <p>Key findings and actionable recommendations</p>
+            </div>
+
+            <div class="conclusions-content">
+                <div class="key-insights">
+                    <h3>💡 Key Business Insights</h3>
+                    <div class="insights-grid">
+                        <div class="insight-card">
+                            <span class="insight-number">1</span>
+                            <h4>Historical Patterns Drive Predictions</h4>
+                            <p>4-week lag features are the strongest predictors (86.55% importance), indicating strong weekly sales patterns.</p>
+                        </div>
+                        <div class="insight-card">
+                            <span class="insight-number">2</span>
+                            <h4>Seasonal Effects Matter</h4>
+                            <p>Quarter-end effects and holiday weeks significantly impact sales. Q4 is the highest performing quarter.</p>
+                        </div>
+                        <div class="insight-card">
+                            <span class="insight-number">3</span>
+                            <h4>Store Characteristics</h4>
+                            <p>Store size strongly correlates with sales. Type A stores consistently outperform Types B and C.</p>
+                        </div>
+                        <div class="insight-card">
+                            <span class="insight-number">4</span>
+                            <h4>Promotions Work</h4>
+                            <p>MarkDown1 appears in top 10 features, indicating promotional effectiveness in driving sales.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="recommendations">
+                    <h3>📈 Business Recommendations</h3>
+                    <div class="rec-grid">
+                        <div class="rec-item">
+                            <div class="rec-icon">📦</div>
+                            <h4>Inventory Management</h4>
+                            <ul>
+                                <li>Use 4-week lag patterns for demand planning</li>
+                                <li>Increase safety stock before holiday periods</li>
+                                <li>Adjust levels based on store type</li>
+                            </ul>
+                        </div>
+                        <div class="rec-item">
+                            <div class="rec-icon">🎯</div>
+                            <h4>Promotional Strategy</h4>
+                            <ul>
+                                <li>Time markdowns during low-sales periods</li>
+                                <li>Focus on high-variance departments</li>
+                                <li>Monitor effectiveness by store</li>
+                            </ul>
+                        </div>
+                        <div class="rec-item">
+                            <div class="rec-icon">👥</div>
+                            <h4>Resource Allocation</h4>
+                            <ul>
+                                <li>Staff Type A stores proportionally</li>
+                                <li>Plan for Q4 sales surge</li>
+                                <li>Monitor economic indicators</li>
+                            </ul>
+                        </div>
+                        <div class="rec-item">
+                            <div class="rec-icon">🔄</div>
+                            <h4>Model Deployment</h4>
+                            <ul>
+                                <li>Deploy Linear Regression for production</li>
+                                <li>Implement rolling weekly forecasts</li>
+                                <li>Monitor and retrain quarterly</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="summary-stats">
+                    <h3>📊 Project Summary</h3>
+                    <div class="summary-grid">
+                        <div class="summary-item">
+                            <span class="summary-value">421,570</span>
+                            <span class="summary-label">Sales Records Analyzed</span>
+                        </div>
+                        <div class="summary-item">
+                            <span class="summary-value">42</span>
+                            <span class="summary-label">Features Engineered</span>
+                        </div>
+                        <div class="summary-item">
+                            <span class="summary-value">99.8%</span>
+                            <span class="summary-label">Model Accuracy (R²)</span>
+                        </div>
+                        <div class="summary-item">
+                            <span class="summary-value">$893</span>
+                            <span class="summary-label">Prediction Error (RMSE)</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Image Modal -->
+    <div id="imageModal" class="modal">
+        <span class="close" onclick="closeModal()">&times;</span>
+        <img class="modal-content" id="modalImg">
+        <div id="modalCaption"></div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>Sales Forecasting System | Big Data Analysis Course Project | 2026</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

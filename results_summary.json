@@ -1,0 +1,129 @@
+{
+  "generated_at": "2026-01-02T01:44:50.289388",
+  "project_title": "Sales Forecasting - Big Data Analysis Project",
+  "dataset": {
+    "name": "Walmart Sales Forecast Dataset",
+    "source": "Kaggle",
+    "records": 421570,
+    "features": 16,
+    "date_range": {
+      "start": "2010-02-05",
+      "end": "2012-10-26"
+    },
+    "stores": 45,
+    "departments": 81
+  },
+  "quality_report": {
+    "total_records": 421570,
+    "total_columns": 16,
+    "date_range": {
+      "start": "2010-02-05",
+      "end": "2012-10-26"
+    },
+    "stores": 45,
+    "departments": 81,
+    "missing_values": {
+      "MarkDown1": {
+        "count": 270889,
+        "percentage": 64.26
+      },
+      "MarkDown2": {
+        "count": 310322,
+        "percentage": 73.61
+      },
+      "MarkDown3": {
+        "count": 284479,
+        "percentage": 67.48
+      },
+      "MarkDown4": {
+        "count": 286603,
+        "percentage": 67.98
+      },
+      "MarkDown5": {
+        "count": 270138,
+        "percentage": 64.08
+      }
+    },
+    "data_types": {
+      "Store": "int64",
+      "Dept": "int64",
+      "Date": "datetime64[ns]",
+      "Weekly_Sales": "float64",
+      "IsHoliday": "bool",
+      "Temperature": "float64",
+      "Fuel_Price": "float64",
+      "MarkDown1": "float64",
+      "MarkDown2": "float64",
+      "MarkDown3": "float64",
+      "MarkDown4": "float64",
+      "MarkDown5": "float64",
+      "CPI": "float64",
+      "Unemployment": "float64",
+      "Type": "object",
+      "Size": "int64"
+    }
+  },
+  "eda_statistics": {
+    "mean_sales": 16021.005483183044,
+    "median_sales": 7909.875,
+    "std_sales": 20927.987249182028
+  },
+  "model_results": {
+    "Linear Regression": {
+      "train_scores": [
+        1838.8682530751798
+      ],
+      "test_scores": [
+        893.394424040197
+      ],
+      "metrics": {
+        "train_rmse": 1838.8682530751798,
+        "test_rmse": 893.394424040197,
+        "train_mae": 556.6674501379309,
+        "test_mae": 426.415648617164,
+        "train_r2": 0.9923433454632486,
+        "test_r2": 0.9981138515281923
+      }
+    },
+    "XGBoost": {
+      "train_scores": [
+        854.2181734243829
+      ],
+      "test_scores": [
+        977.9691748956776
+      ],
+      "metrics": {
+        "train_rmse": 854.2181734243829,
+        "test_rmse": 977.9691748956776,
+        "train_mae": 494.7004743481607,
+        "test_mae": 521.2823515996371,
+        "train_r2": 0.9983477512350282,
+        "test_r2": 0.9977398371435794
+      }
+    }
+  },
+  "feature_importance": {
+    "Sales_Lag_4": 0.8654823303222656,
+    "Sales_MA_26": 0.05769498273730278,
+    "Sales_Rolling_Std_8": 0.02890940010547638,
+    "Sales_Lag_3": 0.006796807982027531,
+    "Sales_Rolling_Std_16": 0.0051650493405759335,
+    "Sales_Lag_1": 0.004742955788969994,
+    "MarkDown1": 0.0038346131332218647,
+    "Sales_MA_52": 0.003603685414418578,
+    "Sales_YoY": 0.0031768344342708588,
+    "IsQuarter_End": 0.003163557266816497
+  },
+  "visualizations": [
+    "plots/eda/sales_distribution_analysis.png",
+    "plots/eda/time_trend_analysis.png",
+    "plots/eda/store_performance_analysis.png",
+    "plots/eda/correlation_heatmap.png",
+    "plots/eda/department_analysis.png",
+    "plots/eda/external_factors_analysis.png",
+    "plots/linear_regression_predictions.png",
+    "plots/xgboost_predictions.png",
+    "plots/model_comparison.png",
+    "plots/feature_importance.png"
+  ]
+}
